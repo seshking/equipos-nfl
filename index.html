@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Equipos Favoritos NFL en España | Chiliz Global Fan Report</title>
+
+  <!-- Google Fonts: Playfair Display + Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            nfl: {
+              bg: '#090D16',
+              card: '#111827',
+              cardAlt: '#162035',
+              border: '#243049',
+              teal: '#008E97',
+              sky: '#38BDF8',
+              spainRed: '#C60B1E',
+              spainYellow: '#FFC400',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js + DataLabels Plugin -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #090D16;
+      color: #F8FAFC;
+      font-family: 'Inter', system-ui, sans-serif;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .nfl-spain-surface {
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(0, 142, 151, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 88% 10%, rgba(198, 11, 30, 0.12) 0%, transparent 42%),
+        linear-gradient(180deg, #090D16 0%, #060911 100%);
+    }
+
+    .nfl-card {
+      background-color: #111827;
+      border: 1px solid #243049;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .nfl-card:hover {
+      border-color: #36486E;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090D16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #243049;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="nfl-spain-surface min-h-screen text-slate-100">
+
+  <!-- ENCABEZADO -->
+  <header class="border-b border-[#243049] bg-[#090D16]/90 backdrop-blur-md">
+    <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#008E97] text-white font-mono text-[10px] font-bold uppercase tracking-widest">
+            <span class="inline-block w-2 h-2 rounded-full bg-[#FFC400]"></span>
+            NFL EN ESPAÑA &bull; PÁG. 36
+          </span>
+          <span class="font-mono text-[11px] text-slate-400">
+            CHILIZ GLOBAL FAN REPORT: U.S. EDITION (17 DIC 2025 – 26 MAR 2026 &bull; +15.000 ENCUESTADOS)
+          </span>
+        </div>
+        <span class="font-mono text-[11px] text-[#38BDF8] bg-[#008E97]/15 border border-[#008E97]/40 px-2.5 py-0.5 rounded">
+          SOLO NFL &bull; MERCADO ESPAÑA (100%)
+        </span>
+      </div>
+
+      <h1 class="font-serif text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white leading-tight">
+        Equipos Favoritos de la NFL en España
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-300 mt-1.5 max-w-3xl leading-relaxed">
+        Distribución del apoyo a franquicias de la <strong class="text-white">NFL</strong> entre los encuestados en España: el Top 5 reúne el <strong class="font-mono text-white">66%</strong> del total y el <strong class="font-mono text-slate-200">34%</strong> restante corresponde a otros equipos o a quienes no tienen un equipo específico.
+      </p>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- SECCIÓN PRINCIPAL: GRÁFICO DE TARTA / ANILLO + TABLA RESUMEN INTERACTIVA -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+      <!-- PANEL IZQUIERDO (7 COL): VISUALIZACIÓN DE TARTA / ANILLO -->
+      <div class="lg:col-span-7 nfl-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4">
+            <div>
+              <span class="font-mono text-[10px] uppercase tracking-widest text-[#38BDF8] font-bold">
+                CUOTA DE PREFERENCIAS NFL &bull; ESPAÑA
+              </span>
+              <h2 id="chart-heading" class="font-serif text-xl sm:text-2xl font-bold text-white mt-0.5">
+                Reparto de Equipos Favoritos de la NFL en España
+              </h2>
+              <p class="text-xs text-slate-400 mt-1">
+                100% del público encuestado en España (20% + 12% + 12% + 11% + 11% + 34% = 100%)
+              </p>
+            </div>
+
+            <!-- Conmutador Tarta vs Anillo -->
+            <div role="group" aria-label="Alternar entre gráfico de tarta y de anillo" class="inline-flex rounded-xl bg-[#090D16] p-1 border border-[#243049] shrink-0">
+              <button
+                type="button"
+                data-mode="pie"
+                class="mode-btn active px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#008E97] text-white transition-all cursor-pointer"
+              >
+                Tarta
+              </button>
+              <button
+                type="button"
+                data-mode="doughnut"
+                class="mode-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all cursor-pointer"
+              >
+                Anillo
+              </button>
+            </div>
+          </div>
+
+          <!-- Contenedor del Canvas -->
+          <div class="relative w-full h-[330px] sm:h-[380px] my-2 flex items-center justify-center">
+            <canvas id="nflSpainPieChart"></canvas>
+            <!-- Centro visible en modo Anillo -->
+            <div id="doughnut-center" class="hidden absolute inset-0 flex-col items-center justify-center pointer-events-none text-center px-6">
+              <span class="font-mono text-[11px] uppercase tracking-widest text-slate-400">LÍDER NFL ESPAÑA</span>
+              <span class="font-mono text-3xl font-extrabold text-[#38BDF8] mt-0.5">20%</span>
+              <span class="text-xs font-semibold text-slate-200 mt-0.5">Miami Dolphins</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ayuda interactiva -->
+        <div class="mt-4 pt-3.5 border-t border-[#243049] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-300">
+          <span>
+            <strong class="text-white">Interacción:</strong> Pasa el cursor para ver el puesto y porcentaje exacto, o haz clic en un segmento o fila para activar/desactivar.
+          </span>
+          <button
+            type="button"
+            id="reset-slices-btn"
+            class="self-start sm:self-auto px-3 py-1 rounded-lg bg-[#162035] hover:bg-[#1E2C49] border border-[#243049] font-mono text-[11px] text-[#38BDF8] font-semibold transition-colors cursor-pointer shrink-0"
+          >
+            Mostrar todos
+          </button>
+        </div>
+      </div>
+
+      <!-- PANEL DERECHO (5 COL): TABLA RESUMEN DEL TOP 5 + RESTO -->
+      <div class="lg:col-span-5 nfl-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <span class="font-mono text-[10px] uppercase tracking-widest text-[#FFC400] font-bold">
+                CLASIFICACIÓN EN ESPAÑA (PÁG. 36)
+              </span>
+              <h3 class="font-serif text-lg sm:text-xl font-bold text-white mt-0.5">
+                Top 5 Equipos NFL en España
+              </h3>
+            </div>
+            <span class="font-mono text-[11px] text-slate-400">Clic = alternar</span>
+          </div>
+
+          <!-- Tabla resumen estructurada -->
+          <div class="overflow-x-auto rounded-xl border border-[#243049] bg-[#090D16]/75">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-[#243049] font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                  <th class="py-2.5 px-3">Puesto</th>
+                  <th class="py-2.5 px-3">Equipo NFL</th>
+                  <th class="py-2.5 px-3 text-right">Apoyo</th>
+                  <th class="py-2.5 px-3 text-center">Acción</th>
+                </tr>
+              </thead>
+              <tbody id="nfl-table-body" class="divide-y divide-[#243049]/70 text-xs">
+                <!-- Filas generadas desde JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Lectura clave del Top 5 NFL en España -->
+        <div class="mt-5 pt-4 border-t border-[#243049] space-y-2.5">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+            Clave de mercado en España
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed bg-[#162035]/80 p-3.5 rounded-xl border border-[#243049]">
+            Los <strong class="text-white">Miami Dolphins (20%)</strong> encabezan la preferencia NFL en España con ocho puntos de ventaja sobre el empate entre <strong class="text-white">Dallas Cowboys (12%)</strong> y <strong class="text-white">Buffalo Bills (12%)</strong>, seguidos muy de cerca por <strong class="text-white">San Francisco 49ers (11%)</strong> y <strong class="text-white">New England Patriots (11%)</strong>. El <strong class="font-mono text-white">34%</strong> restante se reparte entre el resto de franquicias o aficionados sin equipo concreto.
+          </p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- CONTEXTO DE LA NFL EN ESPAÑA (PÁGS. 36–38) -->
+    <section aria-labelledby="contexto-nfl-spain" class="nfl-card rounded-2xl p-5 sm:p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-[#008E97] font-bold">
+            CONTEXTO DE LA NFL EN ESPAÑA &bull; PÁGS. 36–38
+          </span>
+          <h2 id="contexto-nfl-spain" class="font-serif text-xl font-bold text-white mt-0.5">
+            Seguimiento y Barreras de la NFL en el Público Español
+          </h2>
+        </div>
+        <span class="font-mono text-[11px] text-slate-400">Chiliz Global Fan Report: U.S. Edition</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Contexto 1: Posición #2 y 32% seguimiento activo -->
+        <div class="bg-[#090D16]/85 border border-[#243049] rounded-xl p-4">
+          <div class="font-mono text-[11px] text-slate-400 uppercase">Posición #2 y Seguimiento Activo</div>
+          <div class="font-mono text-2xl sm:text-3xl font-extrabold text-[#38BDF8] mt-1">32% Activo</div>
+          <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+            La NFL es la <strong class="text-white">#2 liga estadounidense más seguida en España</strong> (por detrás de la NBA), con un <strong class="font-mono text-white">10%</strong> de seguidores dedicados que la siguen muy de cerca y un <strong class="font-mono text-white">22%</strong> que la sigue regularmente durante toda la temporada (más un <strong class="font-mono text-slate-200">33%</strong> casual).
+          </p>
+        </div>
+
+        <!-- Contexto 2: Mayor barrera -> 60% diferencia horaria -->
+        <div class="bg-[#090D16]/85 border border-[#243049] rounded-xl p-4">
+          <div class="font-mono text-[11px] text-slate-400 uppercase">Principal Barrera en España</div>
+          <div class="font-mono text-2xl sm:text-3xl font-extrabold text-[#FFC400] mt-1">60% Horario</div>
+          <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+            Un <strong class="font-mono text-[#FFC400]">60%</strong> de los aficionados en España señala la <strong class="text-white">diferencia horaria</strong> como la principal barrera para seguir los deportes de EE. UU., seguida por el coste de suscripciones (<strong class="font-mono text-slate-200">35%</strong>), falta de tiempo/preferencia local (<strong class="font-mono text-slate-200">23%</strong>) y acceso a cobertura local (<strong class="font-mono text-slate-200">23%</strong>).
+          </p>
+        </div>
+
+        <!-- Contexto 3: Consumo y compromiso digital en España -->
+        <div class="bg-[#090D16]/85 border border-[#243049] rounded-xl p-4">
+          <div class="font-mono text-[11px] text-slate-400 uppercase">Hábitos de Consumo en España</div>
+          <div class="font-mono text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1">54% / 43%</div>
+          <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+            El <strong class="font-mono text-white">54%</strong> ve partidos completos en directo (TV o streaming), el <strong class="font-mono text-white">43%</strong> sigue resúmenes o clips cortos y el <strong class="font-mono text-white">42%</strong> sigue a sus equipos en redes sociales, apoyándose en apps, streaming y contenido digital.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="nfl-card rounded-xl px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-400">
+      <div>
+        <strong class="text-slate-200">Fuente:</strong> Chiliz — <em>Global Fan Report: U.S. Edition</em> (págs. 36–38, encuesta de OnePoll del 17 dic. 2025 al 26 mar. 2026 en 11 mercados, +15.000 aficionados de deportes de EE. UU.).
+      </div>
+      <div class="font-mono text-slate-400 shrink-0">
+        Enfoque exclusivo: NFL en España
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    Chart.register(ChartDataLabels);
+
+    // =========================================================================
+    // DATOS VERIFICADOS: EQUIPOS FAVORITOS DE LA NFL EN ESPAÑA (PÁG. 36)
+    // Suma total = 20 + 12 + 12 + 11 + 11 + 34 = 100%
+    // =========================================================================
+    const NFL_SPAIN_TEAMS = [
+      {
+        rankLabel: '#1',
+        team: 'Miami Dolphins',
+        pct: 20,
+        color: '#008E97',
+        textColor: '#F8FAFC',
+        isOther: false
+      },
+      {
+        rankLabel: '#2 (emp.)',
+        team: 'Dallas Cowboys',
+        pct: 12,
+        color: '#2563EB',
+        textColor: '#F8FAFC',
+        isOther: false
+      },
+      {
+        rankLabel: '#2 (emp.)',
+        team: 'Buffalo Bills',
+        pct: 12,
+        color: '#E11D48',
+        textColor: '#F8FAFC',
+        isOther: false
+      },
+      {
+        rankLabel: '#4 (emp.)',
+        team: 'San Francisco 49ers',
+        pct: 11,
+        color: '#C59B27',
+        textColor: '#090D16',
+        isOther: false
+      },
+      {
+        rankLabel: '#4 (emp.)',
+        team: 'New England Patriots',
+        pct: 11,
+        color: '#38BDF8',
+        textColor: '#090D16',
+        isOther: false
+      },
+      {
+        rankLabel: 'Resto',
+        team: 'Resto / Sin equipo específico',
+        pct: 34,
+        color: '#334155',
+        textColor: '#F8FAFC',
+        isOther: true
+      }
+    ];
+
+    let nflChart = null;
+    let currentChartMode = 'pie';
+
+    function initNflSpainChart() {
+      const ctx = document.getElementById('nflSpainPieChart').getContext('2d');
+
+      nflChart = new Chart(ctx, {
+        type: currentChartMode,
+        data: {
+          labels: NFL_SPAIN_TEAMS.map(item => item.team),
+          datasets: [{
+            data: NFL_SPAIN_TEAMS.map(item => item.pct),
+            backgroundColor: NFL_SPAIN_TEAMS.map(item => item.color),
+            borderColor: '#111827',
+            borderWidth: 3,
+            hoverOffset: 10
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: currentChartMode === 'doughnut' ? '56%' : '0%',
+          onClick: (_event, elements) => {
+            if (elements && elements.length > 0) {
+              const idx = elements[0].index;
+              toggleSliceVisibility(idx);
+            }
+          },
+          plugins: {
+            legend: {
+              display: false
+            },
+            tooltip: {
+              backgroundColor: 'rgba(9, 13, 22, 0.96)',
+              titleColor: '#F8FAFC',
+              bodyColor: '#E2E8F0',
+              borderColor: '#36486E',
+              borderWidth: 1,
+              padding: 12,
+              cornerRadius: 10,
+              titleFont: { family: '"Inter", sans-serif', size: 13, weight: '700' },
+              bodyFont: { family: '"JetBrains Mono", monospace', size: 12 },
+              callbacks: {
+                title: (items) => {
+                  if (!items.length) return '';
+                  const item = NFL_SPAIN_TEAMS[items[0].dataIndex];
+                  return item ? item.team : '';
+                },
+                label: (context) => {
+                  const item = NFL_SPAIN_TEAMS[context.dataIndex];
+                  if (!item) return '';
+                  return [
+                    ` Puesto en España: ${item.rankLabel}`,
+                    ` Porcentaje de apoyo: ${item.pct}%`
+                  ];
+                }
+              }
+            },
+            datalabels: {
+              color: (context) => {
+                const item = NFL_SPAIN_TEAMS[context.dataIndex];
+                return item ? item.textColor : '#FFFFFF';
+              },
+              font: {
+                family: '"JetBrains Mono", monospace',
+                weight: '700',
+                size: 12
+              },
+              formatter: (_value, context) => {
+                const item = NFL_SPAIN_TEAMS[context.dataIndex];
+                return item ? `${item.pct}%` : '';
+              },
+              display: (context) => {
+                return context.chart.getDataVisibility(context.dataIndex);
+              }
+            }
+          }
+        }
+      });
+
+      renderSummaryTable();
+    }
+
+    function toggleSliceVisibility(idx) {
+      if (!nflChart) return;
+      nflChart.toggleDataVisibility(idx);
+      nflChart.update();
+      syncTableRowStates();
+    }
+
+    function resetAllSlices() {
+      if (!nflChart) return;
+      NFL_SPAIN_TEAMS.forEach((_, idx) => {
+        if (!nflChart.getDataVisibility(idx)) {
+          nflChart.toggleDataVisibility(idx);
+        }
+      });
+      nflChart.update();
+      syncTableRowStates();
+    }
+
+    function syncTableRowStates() {
+      document.querySelectorAll('.nfl-row').forEach(row => {
+        const idx = Number(row.dataset.index);
+        const visible = nflChart.getDataVisibility(idx);
+        row.classList.toggle('opacity-40', !visible);
+        row.classList.toggle('line-through', !visible);
+
+        const badge = row.querySelector('.row-status-label');
+        if (badge) {
+          badge.textContent = visible ? 'Activo' : 'Oculto';
+        }
+      });
+    }
+
+    function renderSummaryTable() {
+      const tbody = document.getElementById('nfl-table-body');
+      tbody.innerHTML = NFL_SPAIN_TEAMS.map((item, idx) => `
+        <tr
+          data-index="${idx}"
+          class="nfl-row cursor-pointer transition-colors hover:bg-[#162035] ${item.isOther ? 'bg-[#090D16]/45 text-slate-300' : 'text-slate-100'}"
+          title="Haz clic para mostrar u ocultar ${item.team}"
+        >
+          <td class="py-2.5 px-3 font-mono text-[11px] font-semibold text-slate-300 whitespace-nowrap">
+            ${item.rankLabel}
+          </td>
+          <td class="py-2.5 px-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-3 h-3 rounded-sm shrink-0 border border-white/15" style="background-color: ${item.color}"></span>
+              <span class="font-medium leading-snug ${item.isOther ? 'italic text-slate-300' : 'text-white'}">${item.team}</span>
+            </div>
+          </td>
+          <td class="py-2.5 px-3 text-right font-mono font-bold text-white whitespace-nowrap">
+            ${item.pct}%
+          </td>
+          <td class="py-2.5 px-3 text-center whitespace-nowrap">
+            <span class="row-status-label inline-block px-2 py-0.5 rounded bg-[#162035] border border-[#243049] font-mono text-[10px] text-slate-300">
+              Activo
+            </span>
+          </td>
+        </tr>
+      `).join('');
+
+      document.querySelectorAll('.nfl-row').forEach(row => {
+        row.addEventListener('click', () => {
+          const idx = Number(row.dataset.index);
+          toggleSliceVisibility(idx);
+        });
+      });
+
+      syncTableRowStates();
+    }
+
+    // Eventos del selector Tarta / Anillo
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.mode;
+        if (mode === currentChartMode) return;
+        currentChartMode = mode;
+
+        document.querySelectorAll('.mode-btn').forEach(b => {
+          b.classList.remove('active', 'bg-[#008E97]', 'text-white', 'font-bold');
+          b.classList.add('text-slate-300', 'font-semibold');
+        });
+        btn.classList.add('active', 'bg-[#008E97]', 'text-white', 'font-bold');
+        btn.classList.remove('text-slate-300', 'font-semibold');
+
+        const centerOverlay = document.getElementById('doughnut-center');
+        if (mode === 'doughnut') {
+          centerOverlay.classList.remove('hidden');
+          centerOverlay.classList.add('flex');
+        } else {
+          centerOverlay.classList.add('hidden');
+          centerOverlay.classList.remove('flex');
+        }
+
+        nflChart.config.type = mode;
+        nflChart.options.cutout = mode === 'doughnut' ? '56%' : '0%';
+        nflChart.update();
+      });
+    });
+
+    document.getElementById('reset-slices-btn').addEventListener('click', resetAllSlices);
+
+    window.addEventListener('DOMContentLoaded', initNflSpainChart);
+  </script>
+</body>
+</html>
